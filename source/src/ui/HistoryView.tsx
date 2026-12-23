@@ -19,7 +19,7 @@ export function HistoryView({ history, tags, onOpen, onDelete }: {
       </div>
       {list.map((h) => (
         <div className="log" key={h.id}>
-          <input type="checkbox" aria-label="선택" checked={picked.has(h.id)} onChange={() => pick(h.id)} />
+          <label className="pick"><input type="checkbox" aria-label="선택" checked={picked.has(h.id)} onChange={() => pick(h.id)} /></label>
           <button className="open" onClick={() => onOpen(h, true)}>
             <div>{h.steps.map((s) => describeStep(tags, s)).join(' → ')}</div>
             <div className="sub">{new Date(h.at).toLocaleString('ko-KR')} · 결과 {h.resultIds.length}개 (눌러서 그때 결과 보기)</div>
