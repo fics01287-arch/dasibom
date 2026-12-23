@@ -8,7 +8,7 @@ export interface Video {
   updatedAt: number;
   deletedAt?: number;
 }
-export interface Tag { id: string; name: string; parentId: string | null; updatedAt: number; deletedAt?: number }
+export interface Tag { id: string; name: string; parentId: string | null; updatedAt: number; deletedAt?: number; mergedInto?: string }
 /** 검색 한 단계. 단계를 쌓으면 '결과 내 검색'이 된다. */
 export interface Step { text: string; tagIds: string[]; mode: 'all' | 'any'; excludeTagIds: string[] }
 export interface SearchLog { id: string; steps: Step[]; resultIds: string[]; at: number; updatedAt: number; deletedAt?: number }

@@ -4,6 +4,7 @@ import { fetchMeta } from './logic/youtube';
 import { deleteTag, findSibling, mergeTag } from './logic/tags';
 import { runSearch } from './logic/search';
 import { newer, parseBackup } from './logic/backup';
+import { syncOnce } from './logic/drive';
 import { loadAll, save } from './store';
 import { Route, useNav } from './nav';
 import { Dialog, Grid, Tree, useToggleSet } from './ui/common';
@@ -133,7 +134,8 @@ export function App() {
     body = <HistoryView history={logs} tags={tags}
       onOpen={(log, then) => (then ? nav.push({ view: 'search', steps: log.steps, snapshot: log.resultIds }) : runAndLog(log.steps))}
       onDelete={(ids) => commit({ history: ref.current.history.filter((h) => ids.includes(h.id)).map((h) => ({ ...h, deletedAt: Date.now(), updatedAt: Date.now() })) })} />;
-  } else body = <SettingsView data={data} onImport={importFile} />;
+  } else body = <SettingsView data={data} onImport={importFile}
+    onSync={(token) => syncOnce({ token, getLocal: () => ref.current, saveLocal: commit })} />;
 
   return (
     <>
