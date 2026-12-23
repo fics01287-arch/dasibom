@@ -40,7 +40,7 @@ export function SettingsView({ data, onImport, onSync }: { data: Data; onImport:
           try { setMessage(await onImport(file)); } catch (err) { setMessage((err as Error).message); }
           input.value = '';
         }} /></label>
-        <p className="sub">같은 항목은 더 최근에 고친 내용이 남습니다.</p>
+        <p className="sub">같은 항목은 더 최근에 고친 내용이 남고, 같은 위치의 같은 이름 태그는 하나로 합칩니다.</p>
         {message && <p role="status">{message}</p>}
       </div>
       <SyncPanel onSync={onSync} />
