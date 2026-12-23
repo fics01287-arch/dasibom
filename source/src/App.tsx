@@ -3,8 +3,9 @@ import { Data, HISTORY_LIMIT, SearchLog, Step, Tag, Video, alive, emptyStep, new
 import { fetchMeta } from './logic/youtube';
 import { deleteTag, findSibling, mergeTag } from './logic/tags';
 import { runSearch } from './logic/search';
-import { newer, parseBackup } from './logic/backup';
+import { parseBackup } from './logic/backup';
 import { syncOnce } from './logic/drive';
+import { changed, mergeData } from './logic/sync';
 import { loadAll, save } from './store';
 import { Route, useNav } from './nav';
 import { Dialog, Grid, Tree, useToggleSet } from './ui/common';
@@ -98,7 +99,7 @@ export function App() {
 
   const importFile = async (file: File) => {
     const theirs = parseBackup(await file.text());
-    const changes = { videos: newer(ref.current.videos, theirs.videos), tags: newer(ref.current.tags, theirs.tags), history: newer(ref.current.history, theirs.history) };
+    const changes = changed(ref.current, mergeData(ref.current, theirs));
     await commit(changes);
     return `가져왔습니다: 영상 ${changes.videos.length} · 태그 ${changes.tags.length} · 기록 ${changes.history.length}`;
   };
