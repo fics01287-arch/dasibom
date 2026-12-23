@@ -116,3 +116,18 @@ export function mergeData(a: Data, b: Data): Data {
     history: trimHistory([...union(a.history, b.history).values()].sort(byId)),
   };
 }
+
+/** 키 순서와 항목 순서가 달라도 같은 내용이면 같은 문자열 */
+export const canonDeep = (x: unknown): string =>
+  Array.isArray(x) ? `[${x.map(canonDeep).join(',')}]`
+  : x && typeof x === 'object' ? `{${Object.entries(x).filter(([, v]) => v !== undefined).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => `${JSON.stringify(k)}:${canonDeep(v)}`).join(',')}}`
+  : JSON.stringify(x);
+/** merged 중에서 local에 없거나 달라진 항목 */
+export function changed(local: Data, merged: Data): Data {
+  const pick = <T extends { id: string }>(mine: T[], next: T[]) => {
+    const map = new Map(mine.map((x) => [x.id, canonDeep(x)]));
+    return next.filter((x) => map.get(x.id) !== canonDeep(x));
+  };
+  return { videos: pick(local.videos, merged.videos), tags: pick(local.tags, merged.tags), history: pick(local.history, merged.history) };
+}
+

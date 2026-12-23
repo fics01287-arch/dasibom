@@ -4,7 +4,7 @@
  */
 import { Data } from '../model';
 import { exportJson, parseBackup } from './backup';
-import { mergeData } from './sync';
+import { canonDeep as canon, changed, mergeData } from './sync';
 
 export const FILE_NAME = 'dasibom-sync.json';
 const API = 'https://www.googleapis.com/drive/v3/files';
@@ -22,21 +22,7 @@ export interface SyncDeps {
 export interface SyncResult { received: number; uploaded: boolean; extraFiles: number }
 
 const KINDS = ['videos', 'tags', 'history'] as const;
-/** 키 순서와 항목 순서가 달라도 같은 내용이면 같은 문자열 */
-const canon = (x: unknown): string =>
-  Array.isArray(x) ? `[${x.map(canon).join(',')}]`
-  : x && typeof x === 'object' ? `{${Object.entries(x).filter(([, v]) => v !== undefined).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => `${JSON.stringify(k)}:${canon(v)}`).join(',')}}`
-  : JSON.stringify(x);
 const sameData = (a: Data, b: Data) => KINDS.every((k) => canon([...a[k]].sort((x, y) => (x.id < y.id ? -1 : 1))) === canon([...b[k]].sort((x, y) => (x.id < y.id ? -1 : 1))));
-
-/** merged 중에서 local에 없거나 달라진 항목 */
-function changed(local: Data, merged: Data): Data {
-  const pick = <T extends { id: string }>(mine: T[], next: T[]) => {
-    const map = new Map(mine.map((x) => [x.id, canon(x)]));
-    return next.filter((x) => map.get(x.id) !== canon(x));
-  };
-  return { videos: pick(local.videos, merged.videos), tags: pick(local.tags, merged.tags), history: pick(local.history, merged.history) };
-}
 
 export async function syncOnce({ token, fetcher = fetch, getLocal, saveLocal }: SyncDeps): Promise<SyncResult> {
   const call = async (url: string, init: RequestInit = {}) => {
