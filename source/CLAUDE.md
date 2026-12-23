@@ -19,8 +19,8 @@
 - 증빙: `증빙\`는 추가만 한다.
 - 테마 선택값: localStorage `dasibom.theme`.
 
-## 진행 상태 (2026-12-23)
-- 1단계(담기·태그·검색·기록·백업) 구현. 2단계 동기화, 3단계 게시·배포 남음.
+## 진행 상태 (2026-12-24)
+- 1단계(담기·태그·검색·기록·백업)·2단계 동기화 구현·게시. 3단계(지인 배포) 준비 중: 점검 결과는 docs/점검표.md.
 - 게시 주소 https://fics01287-arch.github.io/dasibom/ 에서 PC 유튜브 담기·재생 확인(2026-12-23). 미확인: 실제 안드로이드 설치·공유로 담기.
 - 입력 상자는 휴대폰 '뒤로'·Esc로 닫힌다(CloseWatcher, src/ui/common.tsx).
 - 공개 저장소 github.com/fics01287-arch/dasibom: `증빙\`는 올리지 않는다. main 맨 위 = 게시 파일(dist, GitHub Pages), 소스 = main의 `source/` 폴더(웹 올리기).
