@@ -54,7 +54,7 @@ export function mergeTag(tags: Tag[], videos: Video[], from: string, into: strin
   if (!source || from === into || withDescendants(tags, from).has(into)) return { tags: [], videos: [] };
   return {
     tags: [
-      { ...source, deletedAt: now, updatedAt: now },
+      { ...source, deletedAt: now, updatedAt: now, mergedInto: into },
       ...alive(tags).filter((t) => t.parentId === from).map((t) => ({ ...t, parentId: into, updatedAt: now })),
     ],
     videos: videos.filter((v) => v.tagIds.includes(from)).map((v) => ({ ...v, tagIds: [...new Set(v.tagIds.map((x) => (x === from ? into : x)))], updatedAt: now })),

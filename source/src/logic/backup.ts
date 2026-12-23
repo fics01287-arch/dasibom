@@ -8,7 +8,7 @@ const num = (x: unknown): x is number => typeof x === 'number' && Number.isFinit
 const strs = (x: unknown): x is string[] => Array.isArray(x) && x.every(str);
 const optNum = (x: unknown) => x === undefined || num(x);
 const isVideo = (v: any): v is Video => !!v && str(v.id) && /^[A-Za-z0-9_-]{11}$/.test(v.id) && str(v.title) && str(v.channel) && str(v.memo) && strs(v.tagIds) && num(v.addedAt) && num(v.updatedAt) && optNum(v.deletedAt);
-const isTag = (t: any): t is Tag => !!t && str(t.id) && str(t.name) && (t.parentId === null || str(t.parentId)) && num(t.updatedAt) && optNum(t.deletedAt);
+const isTag = (t: any): t is Tag => !!t && str(t.id) && str(t.name) && (t.parentId === null || str(t.parentId)) && num(t.updatedAt) && optNum(t.deletedAt) && (t.mergedInto === undefined || str(t.mergedInto));
 const isStep = (s: any): s is Step => !!s && str(s.text) && strs(s.tagIds) && (s.mode === 'all' || s.mode === 'any') && strs(s.excludeTagIds);
 const isLog = (h: any): h is SearchLog => !!h && str(h.id) && Array.isArray(h.steps) && h.steps.every(isStep) && strs(h.resultIds) && num(h.at) && num(h.updatedAt) && optNum(h.deletedAt);
 
