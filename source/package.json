@@ -1,0 +1,25 @@
+{
+  "name": "dasibom",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run",
+    "notices": "node scripts/gen-notices.mjs",
+    "build": "node scripts/check-fingerprint.mjs && tsc --noEmit && node scripts/gen-notices.mjs && vite build && node scripts/check-fingerprint.mjs --dist dist:2"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fake-indexeddb": "^6.2.9",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
